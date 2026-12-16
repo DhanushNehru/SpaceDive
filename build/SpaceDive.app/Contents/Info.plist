@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0"><dict>
+  <key>CFBundleIdentifier</key><string>org.spacedive.app</string>
+  <key>CFBundleName</key><string>SpaceDive</string>
+  <key>CFBundleExecutable</key><string>SpaceDive</string>
+  <key>CFBundlePackageType</key><string>APPL</string>
+  <key>CFBundleShortVersionString</key><string>0.1.0</string>
+  <key>LSMinimumSystemVersion</key><string>14.0</string>
+  <key>LSUIElement</key><true/>
+  <key>NSMicrophoneUsageDescription</key><string>SpaceDive listens when you press the microphone button, so you can speak a task.</string>
+  <key>NSSpeechRecognitionUsageDescription</key><string>SpaceDive turns what you say into text on this Mac. Audio is never sent or saved.</string>
+</dict></plist>
