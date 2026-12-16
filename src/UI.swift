@@ -15,6 +15,7 @@ struct BarView: View {
                     .foregroundStyle(.secondary).fixedSize(horizontal: false, vertical: true)
                 HStack {
                     Spacer()
+                    Button("Quit") { NSApp.terminate(nil) }
                     Button("Open Settings", action: App.askForPermission).buttonStyle(.borderedProminent)
                 }
             } else if let what = agent.approval {
@@ -49,6 +50,12 @@ struct BarView: View {
                     .buttonStyle(.plain)
                     .accessibilityLabel(agent.listening ? "Finish speaking" : "Speak")
                     .help("Speak (Option-Shift-Space)")
+                    Button { NSApp.terminate(nil) } label: {
+                        Image(systemName: "power").font(.title3).foregroundStyle(.secondary)
+                    }
+                    .buttonStyle(.plain)
+                    .accessibilityLabel("Quit SpaceDive")
+                    .help("Quit SpaceDive (Command-Q)")
                 }
             }
         }
@@ -208,7 +215,10 @@ final class App: NSObject, NSApplicationDelegate {
             }
         }
         NSEvent.addLocalMonitorForEvents(matching: .keyDown) { [weak self] e in
-            MainActor.assumeIsolated { self?.escape(e) }
+            MainActor.assumeIsolated {
+                self?.escape(e)
+                if e.modifierFlags.contains(.command), e.charactersIgnoringModifiers == "q" { NSApp.terminate(nil) }
+            }
             return e
         }
     }

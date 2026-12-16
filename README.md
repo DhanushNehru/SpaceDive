@@ -35,7 +35,11 @@ Some things to try:
 - `show me where to add a layer mask`
 - `draw a sun`, with a drawing app such as [jspaint.app](https://jspaint.app) in front
 
-**To stop it,** press Escape twice, or Option-Shift-Space. If you move the mouse or type, SpaceDive waits for you to finish, then looks at the screen again.
+**To stop a task,** press Escape twice, or Option-Shift-Space. If you move the mouse or type, SpaceDive waits for you to finish, then looks at the screen again.
+
+**To hide the bar,** press Escape. SpaceDive keeps running in the menu bar.
+
+**To quit,** click the power button in the bar, press Command-Q while the bar is active, or choose Quit from the menu bar icon. This also closes the model and frees its memory.
 
 ## Safety
 
