@@ -1,0 +1,24 @@
+name: macOS checks
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  build-and-check:
+    runs-on: macos-15
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Build with an ad hoc signature
+        # An explicit identity keeps the build script from resetting Accessibility.
+        env:
+          SIGN_ID: "-"
+        run: sh build.sh
+      - name: Run the built-in checks
+        run: build/SpaceDive.app/Contents/MacOS/SpaceDive --check
